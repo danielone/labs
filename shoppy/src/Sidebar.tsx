@@ -8,13 +8,19 @@ const ITEMS: [string, number | null][] = [
   ['Cable management', 8],
 ];
 
-export function Sidebar({ standingCount }: { standingCount: number }) {
+export function Sidebar({ standingCount, onReset }: { standingCount: number; onReset: () => void }) {
   return (
     <aside className="flex w-[280px] shrink-0 flex-col border-r border-gray-200 bg-white px-4 pb-4 pt-6">
-      <div className="flex items-end gap-0.5 pl-3">
+      <button
+        type="button"
+        onClick={onReset}
+        title="Start over"
+        aria-label="Shoppy — start over"
+        className="flex items-end gap-0.5 self-start rounded-lg py-1 pl-3 pr-2 outline-none transition-opacity hover:opacity-70 active:opacity-50 focus-visible:ring-4 focus-visible:ring-brand-100"
+      >
         <span className="text-display-xs font-semibold tracking-[-0.01em] text-brand-900">Shoppy</span>
         <span className="mb-[7px] size-2 rounded-full bg-brand-600" aria-hidden />
-      </div>
+      </button>
 
       <nav className="mt-8" aria-label="Products">
         <div className="px-3 pb-1 pt-2 text-sm font-semibold text-gray-900">Products</div>
